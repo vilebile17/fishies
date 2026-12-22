@@ -41,8 +41,8 @@ export function addFishies(app: Application) {
                 fish.sprite.eventMode = "static";
                 fish.sprite.cursor = "pointer";
                 fish.sprite.on("pointerdown", () => {
+                        sound.play("bonk", { speed: 1 + fish.additionalVelocity / 50 });
                         fish.additionalVelocity += 10;
-                        sound.play("bonk");
                 });
 
                 fishContainer.addChild(fish.sprite);
