@@ -1,4 +1,4 @@
-import { Application, Sprite, Text, TilingSprite } from "pixi.js";
+import { Application, Sprite } from "pixi.js";
 import { sound } from "@pixi/sound";
 
 import { preload, addBackground } from "./other.ts";
