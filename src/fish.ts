@@ -10,9 +10,11 @@ export type Fish = {
         additionalVelocity: number,
 };
 
-export function addFishes(app: Application, fishes: Fish[]) {
+export function addFishies(app: Application, fishies: Fish[]) {
         const fishContainer = new Container();
-        app.stage.addChild(fishContainer);
+
+        // This places the fish above the background but below the overlay
+        app.stage.addChildAt(fishContainer, 1);
 
         const numFishes = 20;
         const fishAssets = ["fish1", "fish2", "fish3", "fish4", "fish5"];
@@ -43,16 +45,16 @@ export function addFishes(app: Application, fishes: Fish[]) {
                 });
 
                 fishContainer.addChild(fish.sprite);
-                fishes.push(fish);
+                fishies.push(fish);
         }
 }
 
-export function animateFishes(app: Application, fishes: Fish[], time: Ticker) {
+export function animateFishies(app: Application, fishies: Fish[], time: Ticker) {
         const stagePadding = 100;
         const boundWidth = app.screen.width + stagePadding * 2;
         const boundHeight = app.screen.height + stagePadding * 2;
 
-        fishes.forEach((fish) => {
+        fishies.forEach((fish) => {
                 fish.direction += fish.angularVelocity * 0.01 * time.deltaTime;
                 fish.sprite.x += Math.sin(fish.direction) * (fish.speed + fish.additionalVelocity) * time.deltaTime;
                 fish.sprite.y += Math.cos(fish.direction) * (fish.speed + fish.additionalVelocity) * time.deltaTime;
