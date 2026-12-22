@@ -13,6 +13,7 @@ export async function preload() {
                 { alias: "displacement", src: "https://pixijs.com/assets/tutorials/fish-pond/displacement_map.png" },
                 { alias: "bonk", src: "assets/bonk.mp3", data: { channel: "sfx" } },
                 { alias: "waves", src: "assets/waves.mp3", data: { channel: "music" } },
+                { alias: "start button", src: "assets/button.png" },
         ];
         await Assets.load(assets);
 

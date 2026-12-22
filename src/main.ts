@@ -1,4 +1,4 @@
-import { Application, Text, TilingSprite } from "pixi.js";
+import { Application, Sprite, Text, TilingSprite } from "pixi.js";
 import { sound } from "@pixi/sound";
 
 import { preload, addBackground } from "./other.ts";
@@ -7,15 +7,22 @@ import { addFishies, animateFishies } from "./fish.ts";
 import { addWaterOverlay, animateWaterOverlay, addDisplacementFilter } from "./effects.ts";
 
 function addStartScreen(app: Application) {
-        const start = new Text({ text: "Click to Start", style: { fill: "white" } });
-        start.eventMode = "static";
+        const button = Sprite.from("start button");
+        button.anchor = 0.5;
+        button.x = app.screen.width / 2;
+        button.y = app.screen.height / 2;
 
-        start.once("pointerdown", () => {
-                start.destroy();
+        button.cursor = "pointer";
+        button.eventMode = "static";
+        button.on("mouseover", () => button.scale = 1.1);
+        button.on("mouseleave", () => button.scale = 1.0);
+
+        button.once("pointerdown", () => {
+                button.destroy();
                 sound.play("waves", { loop: true });
                 startGame(app);
         })
-        app.stage.addChild(start);
+        app.stage.addChild(button);
 
         document.getElementById("pixi-container")!.appendChild(app.canvas);
 }
