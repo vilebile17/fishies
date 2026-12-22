@@ -1,9 +1,17 @@
 # Fishies
 
-## Assets were used from:
+**Fishies** is a little spin-off of the [2nd official tutorial](https://pixijs.com/8.x/tutorials/fish-pond)
+for [PixiJS](https://pixijs.com). I took the base which the tutorial ends at and added interactivity.
 
-1. [PixiJS](https://pixijs.com/)
-2. [Pixabay](https://pixabay.com/sound-effects/)
-3. [CraftPix](https://craftpix.net/)
-4. [Canva](https://canva.com) alongside
-5. [Drawing](https://maoschanz.github.io/drawing/) for manipulating the assets as desired
+This project was completed in order to gain competency in [PixiJS](https://pixijs.com) in
+preparation for [CritterJam](https://itch.io/jam/critterjam)
+
+## Dev Stack and other Used Things:
+
+- [TypeScript](https://www.typescriptlang.org/) - Programming Language
+- [Vercel](https://vercel.com) - Deployment 
+- [PixiJS](https://pixijs.com/) - Game engine/framework
+- [Pixabay](https://pixabay.com/sound-effects/) - Sound effects
+- [CraftPix](https://craftpix.net/) - 2D assets
+- [Canva](https://canva.com) alongside [Drawing](https://maoschanz.github.io/drawing/) for manipulating the assets as desired
+- [AWS Route 53](https://https://aws.amazon.com/route53) - Registrar for the website
