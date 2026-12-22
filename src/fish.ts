@@ -10,7 +10,8 @@ export type Fish = {
         additionalVelocity: number,
 };
 
-export function addFishies(app: Application, fishies: Fish[]) {
+export function addFishies(app: Application) {
+        const fishies = [];
         const fishContainer = new Container();
 
         // This places the fish above the background but below the overlay
@@ -47,6 +48,7 @@ export function addFishies(app: Application, fishies: Fish[]) {
                 fishContainer.addChild(fish.sprite);
                 fishies.push(fish);
         }
+        return fishies
 }
 
 export function animateFishies(app: Application, fishies: Fish[], time: Ticker) {

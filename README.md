@@ -10,7 +10,8 @@ preparation for [CritterJam](https://itch.io/jam/critterjam)
 
 - [TypeScript](https://www.typescriptlang.org/) - Programming Language
 - [Vercel](https://vercel.com) - Deployment 
-- [PixiJS](https://pixijs.com/) - Game engine/framework
+- [PixiJS](https://pixijs.com/) - Game engine
+- [Vue](https://vuejs.org/) - JS framework
 - [Pixabay](https://pixabay.com/sound-effects/) - Sound effects
 - [CraftPix](https://craftpix.net/) - 2D assets
 - [Canva](https://canva.com) alongside [Drawing](https://maoschanz.github.io/drawing/) for manipulating the assets as desired

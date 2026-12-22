@@ -1,8 +1,7 @@
-import { Application, Sprite } from "pixi.js";
+import { Application, Sprite, Ticker, DisplacementFilter } from "pixi.js";
 import { sound } from "@pixi/sound";
 
 import { preload, addBackground } from "./other.ts";
-import type { Fish } from "./fish.ts";
 import { addFishies, animateFishies } from "./fish.ts";
 import { addWaterOverlay, animateWaterOverlay, addDisplacementFilter } from "./effects.ts";
 
@@ -17,7 +16,24 @@ function addStartScreen(app: Application) {
         button.on("mouseover", () => button.scale = 1.1);
         button.on("mouseleave", () => button.scale = 1.0);
 
+        // button hovery thing
+        let x = 0;
+        const hoveryFunc = (time: Ticker) => {
+                button.y += Math.sin(x * time.deltaTime * 0.05) * 0.5;
+                x++;
+        }
+        app.ticker.add(hoveryFunc);
+
+        // undoing the displacement filter. It barely works but it gets the job done
+        const displacementSprite = Sprite.from("displacement");
+        const displacementFilter = new DisplacementFilter({
+                sprite: displacementSprite,
+                scale: -50,
+        });
+        button.filters = [displacementFilter];
+
         button.once("pointerdown", () => {
+                app.ticker.remove(hoveryFunc);
                 button.destroy();
                 sound.play("waves", { loop: true });
                 startGame(app);
@@ -28,10 +44,7 @@ function addStartScreen(app: Application) {
 }
 
 function startGame(app: Application) {
-        const fishies: Fish[] = [];
-        addFishies(app, fishies);
-
-        addDisplacementFilter(app);
+        const fishies = addFishies(app);
 
         app.ticker.add((time) => {animateFishies(app, fishies, time)});
 }
@@ -47,7 +60,9 @@ async function main() {
         addBackground(app);
 
         const overlay = addWaterOverlay(app);
+
         app.ticker.add((time) => animateWaterOverlay(overlay, time));
+        addDisplacementFilter(app);
 
         addStartScreen(app);
 }
