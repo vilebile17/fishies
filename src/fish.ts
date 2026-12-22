@@ -1,5 +1,6 @@
 import { Sprite, Application, Container } from "pixi.js"
 import type {Ticker} from "pixi.js"
+import { sound } from "@pixi/sound";
 
 export type Fish = {
         sprite: Sprite,
@@ -8,7 +9,6 @@ export type Fish = {
         angularVelocity: number,
         additionalVelocity: number,
 };
-
 
 export function addFishes(app: Application, fishes: Fish[]) {
         const fishContainer = new Container();
@@ -37,7 +37,10 @@ export function addFishes(app: Application, fishes: Fish[]) {
                 // Defines the 'onclick' functionality
                 fish.sprite.eventMode = "static";
                 fish.sprite.cursor = "pointer";
-                fish.sprite.on("pointerdown", () => fish.additionalVelocity += 10);
+                fish.sprite.on("pointerdown", () => {
+                        fish.additionalVelocity += 10;
+                        sound.play("bonk");
+                });
 
                 fishContainer.addChild(fish.sprite);
                 fishes.push(fish);
