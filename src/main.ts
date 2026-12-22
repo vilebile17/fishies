@@ -1,4 +1,4 @@
-import { Application, Sprite, Ticker, DisplacementFilter } from "pixi.js";
+import { Application, Sprite, Ticker } from "pixi.js";
 import { sound } from "@pixi/sound";
 
 import { preload, addBackground } from "./other.ts";
@@ -24,14 +24,6 @@ function addStartScreen(app: Application) {
         }
         app.ticker.add(hoveryFunc);
 
-        // undoing the displacement filter. It barely works but it gets the job done
-        const displacementSprite = Sprite.from("displacement");
-        const displacementFilter = new DisplacementFilter({
-                sprite: displacementSprite,
-                scale: -50,
-        });
-        button.filters = [displacementFilter];
-
         button.once("pointerdown", () => {
                 app.ticker.remove(hoveryFunc);
                 button.destroy();
@@ -45,6 +37,7 @@ function addStartScreen(app: Application) {
 
 function startGame(app: Application) {
         const fishies = addFishies(app);
+        addDisplacementFilter(app);
 
         app.ticker.add((time) => {animateFishies(app, fishies, time)});
 }
@@ -62,7 +55,6 @@ async function main() {
         const overlay = addWaterOverlay(app);
 
         app.ticker.add((time) => animateWaterOverlay(overlay, time));
-        addDisplacementFilter(app);
 
         addStartScreen(app);
 }
