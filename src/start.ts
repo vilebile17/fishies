@@ -6,6 +6,9 @@ import { addFishies, animateFishies } from "./fish.ts";
 import { addBackground } from "./other.ts";
 
 export async function addCredits(app: Application) {
+        const width = app.screen.width;
+        const height = app.screen.height;
+
         const pixiJS = Sprite.from("pixijs");
         const typeScript = Sprite.from("ts");
         const vercel = Sprite.from("vercel");
@@ -13,7 +16,7 @@ export async function addCredits(app: Application) {
         const text = new Text({
                 text: "Powered By...",
                 style: {
-                        fontSize: 72,
+                        fontSize: width > 1000 ? 88 : width * 88 / 1000,
                         align: "center",
                         fill: "#fff",
                 }
@@ -24,8 +27,7 @@ export async function addCredits(app: Application) {
                 n.anchor = 0.5;
         })
 
-        const width = app.screen.width;
-        const height = app.screen.height;
+        const scale = width > 1400 ? 0.75 : width * 0.75 / 1400;
 
         text.x = width / 2;
         text.y = height / 5;
@@ -33,15 +35,15 @@ export async function addCredits(app: Application) {
         pixiJS.x = width / 2;
         pixiJS.y = 2 * height / 5;
 
-        vercel.scale.set(0.75);
+        vercel.scale.set(scale);
         vercel.x = width / 2;
         vercel.y = 4 * height / 5;
 
-        typeScript.scale.set(0.75);
+        typeScript.scale.set(scale);
         typeScript.x = width / 3;
         typeScript.y = 4 * height / 5;
 
-        vue.scale.set(0.75);
+        vue.scale.set(scale);
         vue.x = 2 * width / 3;
         vue.y = 4 * height / 5;
 

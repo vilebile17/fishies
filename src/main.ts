@@ -1,7 +1,7 @@
 import { Application } from "pixi.js";
 
 import { preload } from "./other.ts";
-import { addCredits } from "./start_screen.ts"
+import { addCredits } from "./start.ts"
 
 async function main() {
         const app = new Application();
