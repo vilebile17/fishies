@@ -1,7 +1,10 @@
 import { Application } from "pixi.js";
 
-import { preload } from "./other.ts";
-import { addCredits } from "./start.ts"
+import { preload } from "./assets.ts";
+import { addCredits } from "./credits.ts"
+import { addStartScreen } from "./start.ts";
+import { addFishies, animateFishies } from "./fish.ts";
+import { addDisplacementFilter } from "./effects.ts";
 
 async function main() {
         const app = new Application();
@@ -11,7 +14,13 @@ async function main() {
         });
 
         await preload();
-        addCredits(app);
+        await addCredits(app);
+        await addStartScreen(app)
+
+        const fishies = addFishies(app);
+        addDisplacementFilter(app);
+
+        app.ticker.add((time) => animateFishies(app, fishies, time));
 }
 
 main()
