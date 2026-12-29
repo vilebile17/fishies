@@ -14,6 +14,10 @@ export async function preload() {
                 { alias: "bonk", src: "assets/bonk.mp3", data: { channel: "sfx" } },
                 { alias: "waves", src: "assets/waves.mp3", data: { channel: "music" } },
                 { alias: "start button", src: "assets/button.png" },
+                { alias: "pixijs", src: "assets/pixijs.png" },
+                { alias: "ts", src: "assets/ts.png" },
+                { alias: "vercel", src: "assets/vercel.png" },
+                { alias: "vue", src: "assets/vue.png" },
         ];
         await Assets.load(assets);
 

@@ -4,6 +4,7 @@ import { sound } from "@pixi/sound";
 import { preload, addBackground } from "./other.ts";
 import { addFishies, animateFishies } from "./fish.ts";
 import { addWaterOverlay, animateWaterOverlay, addDisplacementFilter } from "./effects.ts";
+import { addCredits } from "./credits.ts"
 
 function addStartScreen(app: Application) {
         const button = Sprite.from("start button");
@@ -31,8 +32,6 @@ function addStartScreen(app: Application) {
                 startGame(app);
         })
         app.stage.addChild(button);
-
-        document.getElementById("pixi-container")!.appendChild(app.canvas);
 }
 
 function startGame(app: Application) {
@@ -46,10 +45,13 @@ async function main() {
         const app = new Application();
         await app.init({
                 resizeTo: window,
-                background: "#1099bb",
+                background: "#000000",
         });
 
         await preload();
+        addCredits(app);
+        return 0;
+
         addBackground(app);
 
         const overlay = addWaterOverlay(app);
