@@ -1,17 +1,8 @@
 import { Application, Sprite, Ticker } from "pixi.js";
 import { sound } from "@pixi/sound";
 
-import { addWaterOverlay, animateWaterOverlay } from "./effects.ts";
-import { addBackground } from "./assets.ts";
-
-export async function addStartScreen(app: Application) {
+export async function addStartButton(app: Application) {
         return new Promise<void>((resolve) => {
-                addBackground(app);
-
-                const overlay = addWaterOverlay(app);
-
-                app.ticker.add((time) => animateWaterOverlay(overlay, time));
-
                 const button = Sprite.from("start button");
                 button.anchor = 0.5;
                 button.x = app.screen.width / 2;
@@ -19,8 +10,12 @@ export async function addStartScreen(app: Application) {
 
                 button.cursor = "pointer";
                 button.eventMode = "static";
-                button.on("mouseover", () => button.scale = 1.1);
-                button.on("mouseleave", () => button.scale = 1.0);
+
+                const scale = app.screen.width > 700 ? 1 : app.screen.width / 700;
+
+                button.scale.set(scale);
+                button.on("mouseover", () => button.scale = scale * 1.05);
+                button.on("mouseleave", () => button.scale = scale);
 
                 // button hovery thing
                 let x = 0;

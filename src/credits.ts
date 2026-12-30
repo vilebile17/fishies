@@ -1,10 +1,10 @@
 import { Application, Container, Sprite, Text, Ticker } from "pixi.js";
 
-function makeText(width: number) {
+function makeText(height: number) {
         return new Text({
                 text: "Powered By...",
                 style: {
-                        fontSize: width > 1000 ? 88 : width * 88 / 1000,
+                        fontSize: height > 1000 ? 88 : height * 88 / 1000,
                         align: "center",
                         fill: "#fff",
                 }
@@ -44,7 +44,7 @@ export async function addCredits(app: Application) {
                 const typeScript = Sprite.from("ts");
                 const vercel = Sprite.from("vercel");
                 const vue = Sprite.from("vue");
-                const text = makeText(width);
+                const text = makeText(height);
                 const container = new Container();
                 [pixiJS, typeScript, vercel, text, vue].forEach((n) => {
                         container.addChild(n);
